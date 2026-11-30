@@ -73,7 +73,7 @@ def save(name, obj):
 
 
 def get(url, *, referer=None, timeout=30, tries=3, accept="text/html,application/json,*/*"):
-    """NEOS·Nasdaq·다음·FunETF 모두 일반 요청으로 열린다(2026-11-28 실측, curl_cffi 불필요).
+    """NEOS·Nasdaq·다음·네이버 증권은 일반 요청으로 열린다(2026-11-28 실측, curl_cffi 불필요). FunETF는 이 PC에서만 열리고 GitHub 러너 IP에는 403(2026-11-30).
     막히면 curl_cffi(크롬 흉내)로 한 번 더 시도한다."""
     h = {"User-Agent": UA, "Accept": accept, "Accept-Language": "en-US,en;q=0.9,ko;q=0.8"}
     if referer:
@@ -479,22 +479,72 @@ def check_schedule(meta, divs):
 
 
 # ---------------------------------------------------------------- 국내 QQQI형 ETF
+NAVER_ETF_DIV = ("https://m.stock.naver.com/front-api/stock/domestic/etf/dividendHistory/list"
+                 "?code={c}&page=1&pageSize=50&firstPageSize=50")
+NAVER_PRICE = "https://m.stock.naver.com/api/stock/{c}/price?pageSize=60&page={p}"
+
+
+def kr_hist_funetf(e):
+    """FunETF 분배 이력(1차). GitHub 러너(ubuntu) IP는 Cloudflare 403으로 막혀(2026-11-30 실측) 재시도하지 않는다."""
+    r = get(f"https://www.funetf.co.kr/api/public/product/view/etfdividend?itemId={e['isin']}",
+            referer="https://www.funetf.co.kr/", tries=1)
+    hist = {x[0]: x for x in e["history"]}
+    for x in r.json():
+        d = x.get("gijunYmd")
+        if d and x.get("divAmt") is not None:
+            hist[d] = [d, float(x["divAmt"]), float(x.get("divRt") or 0)]
+    return hist
+
+
+def kr_hist_add_new(hist, divs, closes):
+    """hist 에 없는 분배일만 더한다. 분배율 = 분배금 ÷ 직전 거래일 종가 (FunETF divRt 와 같은 계산:
+    2026-11-30 실측, 이 폴더 국내 3종 + QQQI 국내 3종의 최근 12회씩 전부 소수 4자리까지 일치). 직전 종가가 없으면 지어내지 않고 실패."""
+    hist = dict(hist)
+    for d in sorted(set(divs) - set(hist)):
+        prev = [c for c in closes if c < d]
+        if not prev:
+            raise RuntimeError(f"{d} 직전 거래일 종가 없음")
+        hist[d] = [d, divs[d], round(divs[d] / closes[max(prev)] * 100, 4)]
+    return hist
+
+
+def kr_hist_naver(code, e):
+    """네이버 증권(2차, 러너에서 열림 2026-11-30 실측). 분배일·금액은 FunETF와 6종 전 이력 일치, 새 분배일만 더한다."""
+    r = get(NAVER_ETF_DIV.format(c=code), tries=2, accept="application/json")
+    divs = {x["exDividendAt"].replace(".", ""): float(x["dividendAmount"])
+            for x in r.json()["result"]["result"] if x.get("exDividendAt") and x.get("dividendAmount") is not None}
+    hist = {x[0]: x for x in e["history"]}
+    new = sorted(set(divs) - set(hist))
+    if not new:
+        return hist
+    closes, page = {}, 1
+    while page <= 10:  # 최신순 일별 종가를 가장 이른 새 분배일 이전 거래일까지
+        rows = get(NAVER_PRICE.format(c=code, p=page), tries=2, accept="application/json").json()
+        if not rows:
+            break
+        closes.update({x["localTradedAt"].replace("-", ""): int(x["closePrice"].replace(",", "")) for x in rows})
+        if min(closes) < new[0]:
+            break
+        page += 1
+    return kr_hist_add_new(hist, divs, closes)
+
+
 def update_kr_etf():
     k = load("kr_etf")
     before = json.dumps(k, ensure_ascii=False)
     for code in k["order"]:
         e = k["etfs"][code]
+        hist = None
         try:
-            r = get(f"https://www.funetf.co.kr/api/public/product/view/etfdividend?itemId={e['isin']}",
-                    referer="https://www.funetf.co.kr/")
-            hist = {x[0]: x for x in e["history"]}
-            for x in r.json():
-                d = x.get("gijunYmd")
-                if d and x.get("divAmt") is not None:
-                    hist[d] = [d, float(x["divAmt"]), float(x.get("divRt") or 0)]
+            hist = kr_hist_funetf(e)
+        except Exception as ex_f:  # noqa: BLE001
+            try:
+                hist = kr_hist_naver(code, e)
+                notes.append(f"{e['name']} 분배금: FunETF 실패({ex_f}) → 네이버 증권으로 수집")
+            except Exception as ex_n:  # noqa: BLE001
+                errors.append(f"{e['name']} 분배금 수집 실패 — FunETF: {ex_f} / 네이버 증권: {ex_n}")
+        if hist:
             e["history"] = [hist[d] for d in sorted(hist)]
-        except Exception as ex:  # noqa: BLE001
-            errors.append(f"{e['name']} 분배금(FunETF) 수집 실패: {ex}")
         time.sleep(1)
     if json.dumps(k, ensure_ascii=False) != before:
         save("kr_etf", k)
@@ -627,6 +677,16 @@ def selftest():
     a = adj_from_dividends([["2026-01-02", 100.0, None], ["2026-01-05", 99.0, None], ["2026-01-06", 100.0, None]],
                            [dict(ex="2026-01-06", amount=1.0)])
     assert a[-1][2] == 100.0 and a[1][2] == 98.0 and a[0][2] == 98.9899, a  # 배당락일 전 값은 (1-1/99)배로 낮아진다
+    # 국내 분배 이력 보강(네이버 출처): 새 분배일만 더하고, 분배율 = 분배금 ÷ 직전 거래일 종가(소수 4자리)
+    h0 = {"20261014": ["20261014", 115.0, 0.9961]}
+    h1 = kr_hist_add_new(h0, {"20261014": 115.0, "20261112": 110.0}, {"20261110": 11040, "20261111": 11015, "20261112": 10900})
+    assert h1["20261112"] == ["20261112", 110.0, 0.9986] and h1["20261014"] == h0["20261014"], h1
+    try:
+        kr_hist_add_new(h0, {"20261112": 110.0}, {"20261112": 10900})
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError("직전 종가가 없으면 실패해야 함")
     print("parse_neos_page · adj_from_dividends ok")
 
 
