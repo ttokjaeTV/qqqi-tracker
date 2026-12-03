@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "splits": [],
  "names_ko": {
   "AAPL": "애플",
@@ -68,29 +68,29 @@
  "withholding": 0.15,
  "official": {
   "sec_yield": {
-   "value": -0.0005,
-   "asOf": "2026-10-31"
+   "value": 0.0001,
+   "asOf": "2026-11-30"
   },
   "rolling_12m": {
-   "value": 0.1413,
-   "asOf": "2026-10-31"
+   "value": 0.1542,
+   "asOf": "2026-11-30"
   },
   "dist_yield": {
-   "value": 0.1409,
-   "asOf": "2026-10-31"
+   "value": 0.1424,
+   "asOf": "2026-11-30"
   },
   "nav": {
-   "value": 48.58,
-   "asOf": "2026-11-27"
+   "value": 49.74,
+   "asOf": "2026-12-02"
   },
   "aum": {
-   "value": 14506283466,
-   "asOf": "2026-11-27"
+   "value": 14845352844,
+   "asOf": "2026-12-02"
   },
   "expense": 0.0068,
   "source": "NEOS Funds QQQI 공식 페이지",
   "url": "https://neosfunds.com/qqqi/",
-  "checked": "2026-11-28"
+  "checked": "2026-12-04"
  },
  "schedule": {
   "rows": [
