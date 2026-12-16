@@ -304,5 +304,15 @@
   "source": "NEOS 공식 (Nasdaq.com 대조)",
   "close": 49.19,
   "fx": 1345.0
+ },
+ {
+  "ex": "2026-12-16",
+  "record": "2026-12-16",
+  "pay": "2026-12-18",
+  "amount": 0.5566,
+  "source": "NEOS 공식 (Nasdaq.com 대조)",
+  "close": null,
+  "fx": null,
+  "added": "2026-12-16"
  }
 ]
