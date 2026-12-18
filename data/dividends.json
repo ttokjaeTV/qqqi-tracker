@@ -4,7 +4,7 @@
   "record": "2024-02-22",
   "pay": "2024-02-23",
   "amount": 0.5939,
-  "source": "NEOS 공식 (Nasdaq.com 대조)",
+  "source": "NEOS 공식",
   "close": 49.4,
   "fx": 1332.5
  },
@@ -13,7 +13,7 @@
   "record": "2024-03-21",
   "pay": "2024-03-22",
   "amount": 0.6045,
-  "source": "NEOS 공식 (Nasdaq.com 대조)",
+  "source": "NEOS 공식",
   "close": 50.75,
   "fx": 1346.0
  },
@@ -22,7 +22,7 @@
   "record": "2024-04-25",
   "pay": "2024-04-26",
   "amount": 0.5867,
-  "source": "NEOS 공식 (Nasdaq.com 대조)",
+  "source": "NEOS 공식",
   "close": 48.88,
   "fx": 1379.0
  },
@@ -31,7 +31,7 @@
   "record": "2024-05-23",
   "pay": "2024-05-24",
   "amount": 0.6129,
-  "source": "NEOS 공식 (Nasdaq.com 대조)",
+  "source": "NEOS 공식",
   "close": 50.52,
   "fx": 1368.0
  },
@@ -40,7 +40,7 @@
   "record": "2024-06-26",
   "pay": "2024-06-27",
   "amount": 0.6233,
-  "source": "NEOS 공식 (Nasdaq.com 대조)",
+  "source": "NEOS 공식",
   "close": 51.65,
   "fx": 1387.5
  },
@@ -49,7 +49,7 @@
   "record": "2024-07-24",
   "pay": "2024-07-25",
   "amount": 0.6186,
-  "source": "NEOS 공식 (Nasdaq.com 대조)",
+  "source": "NEOS 공식",
   "close": 49.66,
   "fx": 1384.5
  },
@@ -58,7 +58,7 @@
   "record": "2024-08-21",
   "pay": "2024-08-22",
   "amount": 0.6443,
-  "source": "NEOS 공식 (Nasdaq.com 대조)",
+  "source": "NEOS 공식",
   "close": 51.03,
   "fx": 1343.0
  },
@@ -67,7 +67,7 @@
   "record": "2024-09-25",
   "pay": "2024-09-26",
   "amount": 0.6022,
-  "source": "NEOS 공식 (Nasdaq.com 대조)",
+  "source": "NEOS 공식",
   "close": 51.1,
   "fx": 1318.0
  },
@@ -76,7 +76,7 @@
   "record": "2024-10-23",
   "pay": "2024-10-24",
   "amount": 0.6098,
-  "source": "NEOS 공식 (Nasdaq.com 대조)",
+  "source": "NEOS 공식",
   "close": 51.0,
   "fx": 1381.5
  },
@@ -85,7 +85,7 @@
   "record": "2024-11-20",
   "pay": "2024-11-21",
   "amount": 0.6116,
-  "source": "NEOS 공식 (Nasdaq.com 대조)",
+  "source": "NEOS 공식",
   "close": 51.83,
   "fx": 1400.0
  },
@@ -94,7 +94,7 @@
   "record": "2024-12-24",
   "pay": "2024-12-26",
   "amount": 0.6216,
-  "source": "NEOS 공식 (Nasdaq.com 대조)",
+  "source": "NEOS 공식",
   "close": 53.57,
   "fx": 1469.2
  },
@@ -103,7 +103,7 @@
   "record": "2025-01-22",
   "pay": "2025-01-24",
   "amount": 0.6241,
-  "source": "NEOS 공식 (Nasdaq.com 대조)",
+  "source": "NEOS 공식",
   "close": 53.45,
   "fx": 1446.0
  },
@@ -112,7 +112,7 @@
   "record": "2025-02-26",
   "pay": "2025-02-28",
   "amount": 0.6138,
-  "source": "NEOS 공식 (Nasdaq.com 대조)",
+  "source": "NEOS 공식",
   "close": 51.89,
   "fx": 1462.0
  },
@@ -121,7 +121,7 @@
   "record": "2025-03-26",
   "pay": "2025-03-28",
   "amount": 0.5867,
-  "source": "NEOS 공식 (Nasdaq.com 대조)",
+  "source": "NEOS 공식",
   "close": 48.96,
   "fx": 1471.0
  },
@@ -130,7 +130,7 @@
   "record": "2025-04-23",
   "pay": "2025-04-25",
   "amount": 0.5309,
-  "source": "NEOS 공식 (Nasdaq.com 대조)",
+  "source": "NEOS 공식",
   "close": 45.75,
   "fx": 1439.5
  },
@@ -311,8 +311,8 @@
   "pay": "2026-12-18",
   "amount": 0.5566,
   "source": "NEOS 공식 (Nasdaq.com 대조)",
-  "close": null,
-  "fx": null,
+  "close": 47.52,
+  "fx": 1341.8,
   "added": "2026-12-16"
  }
 ]
