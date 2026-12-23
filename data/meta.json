@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "splits": [],
  "names_ko": {
   "AAPL": "애플",
@@ -80,17 +80,17 @@
    "asOf": "2026-11-30"
   },
   "nav": {
-   "value": 47.57,
-   "asOf": "2026-12-14"
+   "value": 50.29,
+   "asOf": "2026-12-21"
   },
   "aum": {
-   "value": 14390308802,
-   "asOf": "2026-12-14"
+   "value": 15282581399,
+   "asOf": "2026-12-21"
   },
   "expense": 0.0068,
   "source": "NEOS Funds QQQI 공식 페이지",
   "url": "https://neosfunds.com/qqqi/",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "schedule": {
   "rows": [
